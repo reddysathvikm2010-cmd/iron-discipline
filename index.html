@@ -1609,7 +1609,7 @@ $('#plForm').addEventListener('submit',e=>{
 renderAll();
 })();
 </script>
-  <style>#rkOut,#auth,.rk-user{display:none!important}</style>
+  <style>#rkOut,#auth,.rk-user,.rv,.rv-m,.tl-i,.meal{opacity:1!important;transform:none!important}.ln>span{transform:none!important}.ring .fg{stroke-dashoffset:var(--off,120)!important}</style>
 <script>
 (function(){
   const origFetch = window.fetch;
@@ -1629,7 +1629,7 @@ renderAll();
   };
   const auth = document.getElementById('auth'); if(auth) auth.remove();
   const out = document.getElementById('rkOut'); if(out) out.remove();
-    const enterBtn = document.querySelector('#outro a');
+  const enterBtn = document.querySelector('#outro a');
   const rackEl = document.getElementById('rack');
   if (enterBtn && rackEl) {
     enterBtn.addEventListener('click', function(e) {
@@ -1641,11 +1641,6 @@ renderAll();
   }
 })();
 </script>
-</body>
-</html>
-
-})();
-</script>
-
+<style>#rkOut,#auth,.rk-user{display:none!important}.rv,.rv-m,.tl-i,.meal{opacity:1!important;transform:none!important}.ln>span{transform:none!important}.ring .fg{stroke-dashoffset:var(--off,120)!important}</style>
 </body>
 </html>
