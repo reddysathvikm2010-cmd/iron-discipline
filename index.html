@@ -1609,5 +1609,28 @@ $('#plForm').addEventListener('submit',e=>{
 renderAll();
 })();
 </script>
+  <style>#rkOut,#auth,.rk-user{display:none!important}</style>
+<script>
+(function(){
+  const origFetch = window.fetch;
+  window.fetch = async function(url, opts){
+    if(typeof url === 'string' && url.includes('/api/')){
+      if(url.includes('/api/plan')){
+        if(opts && opts.method === 'PUT'){
+          localStorage.setItem('id_plan', opts.body);
+          return new Response(JSON.stringify({ok:true}), {status:200});
+        }
+        const saved = JSON.parse(localStorage.getItem('id_plan') || '{"plan":{"blocks":[]}}');
+        return new Response(JSON.stringify({ok:true, plan: saved.plan}), {status:200});
+      }
+      return new Response(JSON.stringify({ok:true, user:{name:'ATHLETE',email:'guest@irondiscipline.local'}}), {status:200});
+    }
+    return origFetch.apply(this, arguments);
+  };
+  const auth = document.getElementById('auth'); if(auth) auth.remove();
+  const out = document.getElementById('rkOut'); if(out) out.remove();
+})();
+</script>
+
 </body>
 </html>
