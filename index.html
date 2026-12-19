@@ -1629,6 +1629,21 @@ renderAll();
   };
   const auth = document.getElementById('auth'); if(auth) auth.remove();
   const out = document.getElementById('rkOut'); if(out) out.remove();
+    const enterBtn = document.querySelector('#outro a');
+  const rackEl = document.getElementById('rack');
+  if (enterBtn && rackEl) {
+    enterBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      rackEl.classList.add('open');
+      rackEl.setAttribute('aria-hidden', 'false');
+    }, true);
+  }
+})();
+</script>
+</body>
+</html>
+
 })();
 </script>
 
